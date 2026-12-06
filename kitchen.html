@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Edziban Kitchen</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0D0D0F; --card: #161820; --border: #2a2d3e;
+      --primary: #FF5A1F; --primary-dark: #D94800;
+      --text: #F0F0F5; --muted: #6B7280;
+      --font: 'Segoe UI', system-ui, sans-serif;
+    }
+    body {
+      font-family: var(--font); background: var(--bg); min-height: 100vh;
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .auth-wrap {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 400px; padding: 2.5rem;
+      box-shadow: 0 24px 80px rgba(0,0,0,.5); position: relative; overflow: hidden;
+    }
+    .auth-wrap::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), #FF8C5A);
+    }
+
+    .logo { text-align: center; margin-bottom: 2rem; }
+    .logo-icon { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+    .logo h1 { font-size: 1.5rem; font-weight: 800; color: var(--text); letter-spacing: -.5px; }
+    .logo h1 span {
+      background: linear-gradient(135deg, var(--primary), #F59E0B);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo .admin-badge {
+      display: inline-block; margin-top: .5rem; font-size: .7rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      background: rgba(255,90,31,.15); color: var(--primary);
+      border: 1px solid rgba(255,90,31,.3); border-radius: 30px; padding: .25rem .8rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; letter-spacing: .03em; text-transform: uppercase; }
+    .form-group input {
+      width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: .9rem; background: var(--bg); color: var(--text); outline: none;
+      font-family: var(--font); transition: border-color .2s;
+    }
+    .form-group input:focus { border-color: var(--primary); }
+
+    .pw-wrapper { position: relative; }
+    .pw-wrapper input { padding-right: 2.8rem; }
+    .pw-toggle {
+      position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; padding: 4px;
+    }
+    .pw-toggle:hover { color: var(--primary); }
+
+    .btn-login {
+      width: 100%; padding: .9rem; border: none; border-radius: 12px; margin-top: .5rem;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer; transition: opacity .2s, transform .2s;
+    }
+    .btn-login:hover { opacity: .9; transform: translateY(-1px); }
+
+    .error-msg {
+      background: rgba(211,47,47,.15); color: #ef9a9a; border: 1px solid rgba(211,47,47,.3);
+      padding: .6rem 1rem; border-radius: 10px; font-size: .85rem; margin-bottom: 1rem; display: none;
+    }
+
+    .back { text-align: center; margin-top: 1.5rem; }
+    .back a { color: var(--muted); text-decoration: none; font-size: .82rem; transition: color .2s; }
+    .back a:hover { color: var(--primary); }
+
+    @media (max-width: 480px) {
+      .auth-wrap { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="logo">
+    <span class="logo-icon">🍲</span>
+    <h1>Edzi<span>ban</span></h1>
+    <div class="admin-badge"><i class="fas fa-lock" style="margin-right:.3rem"></i>Admin Portal</div>
+  </div>
+
+  <div class="error-msg" id="error-msg"></div>
+
+  <form id="admin-form">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="admin-email" placeholder="admin@example.com" required autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pw-wrapper">
+        <input type="password" id="admin-password" placeholder="Enter admin password" required autocomplete="current-password" />
+        <button type="button" class="pw-toggle" tabindex="-1"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+    <button type="submit" class="btn-login"><i class="fas fa-sign-in-alt" style="margin-right:.5rem"></i>Access Kitchen</button>
+  </form>
+
+  <div class="back">
+    <a href="/"><i class="fas fa-arrow-left" style="margin-right:.3rem"></i>Back to Edziban</a>
+  </div>
+</div>
+
+<script>
+const API = window.location.origin + '/api';
+
+document.querySelector('.pw-toggle').addEventListener('click', function() {
+  const input = this.previousElementSibling;
+  const icon = this.querySelector('i');
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.replace('fa-eye', 'fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+  }
+});
+
+document.getElementById('admin-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('admin-email').value;
+  const password = document.getElementById('admin-password').value;
+  const errEl = document.getElementById('error-msg');
+  errEl.style.display = 'none';
+
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      errEl.textContent = data.error || 'Invalid credentials.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (data.user.role !== 'seller') {
+      errEl.textContent = 'Access denied. Admin credentials required.';
+      errEl.style.display = 'block';
+      return;
+    }
+    localStorage.setItem('edziban-token', data.token);
+    localStorage.setItem('edziban-user', JSON.stringify(data.user));
+    window.location.href = '/seller';
+  } catch {
+    errEl.textContent = 'Connection error. Is the server running?';
+    errEl.style.display = 'block';
+  }
+});
+
+// If already logged in as admin, go straight to dashboard
+const existing = localStorage.getItem('edziban-user') || localStorage.getItem('foodieland-user');
+if (existing) {
+  const user = JSON.parse(existing);
+  if (user.role === 'seller') window.location.href = '/seller';
+}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Foodieland – Seller Dashboard</title>
+  <title>Edziban – Admin Dashboard</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -161,9 +161,9 @@
 <!-- Top Bar -->
 <div class="topbar">
   <div class="topbar-left">
-    <img src="611947e0f8fe340004e0d2bf.png" alt="Foodieland" />
-    <h1>Foodieland<span>.</span></h1>
-    <span class="badge-seller">SELLER</span>
+    <span style="font-size:1.6rem;line-height:1">🍲</span>
+    <h1>Edzi<span>ban</span></h1>
+    <span class="badge-seller">ADMIN</span>
   </div>
   <div class="topbar-right">
     <span class="seller-name" id="seller-name"></span>
@@ -210,11 +210,11 @@
 
 <script>
 const API = window.location.origin + '/api';
-const token = localStorage.getItem('foodieland-token');
-const user = JSON.parse(localStorage.getItem('foodieland-user') || 'null');
+const token = localStorage.getItem('edziban-token') || localStorage.getItem('foodieland-token');
+const user = JSON.parse(localStorage.getItem('edziban-user') || localStorage.getItem('foodieland-user') || 'null');
 
 if (!user || user.role !== 'seller') {
-  window.location.href = '/login';
+  window.location.href = '/kitchen';
 }
 
 document.getElementById('seller-name').textContent = user?.name || 'Seller';
@@ -223,9 +223,11 @@ let currentFilter = 'all';
 
 // Logout
 document.getElementById('btn-logout').addEventListener('click', () => {
+  localStorage.removeItem('edziban-token');
+  localStorage.removeItem('edziban-user');
   localStorage.removeItem('foodieland-token');
   localStorage.removeItem('foodieland-user');
-  window.location.href = '/login';
+  window.location.href = '/kitchen';
 });
 
 // Page tabs
@@ -255,7 +257,7 @@ async function loadOrders() {
     const res = await fetch(`${API}/orders/seller`, {
       headers: { 'Authorization': `Bearer ${token}` }
     });
-    if (res.status === 401) { window.location.href = '/login'; return; }
+    if (res.status === 401) { window.location.href = '/kitchen'; return; }
     orders = await res.json();
     updateStats();
     renderOrders();

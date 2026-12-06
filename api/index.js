@@ -66,13 +66,14 @@ module.exports = async (req, res) => {
       const result = await db.execute({ sql: 'SELECT id FROM users WHERE email = ?', args: [email] });
       const user = result.rows[0];
       if (!user) return res.status(404).json({ error: 'No account found with this email' });
+      if (user.role === 'seller') return res.status(403).json({ error: 'Admin accounts cannot use password reset.' });
       const resetToken = crypto.randomBytes(32).toString('hex');
       const expires = new Date(Date.now() + 30 * 60 * 1000).toISOString();
       await db.execute({
         sql: 'UPDATE users SET reset_token = ?, reset_expires = ? WHERE id = ?',
         args: [resetToken, expires, user.id]
       });
-      return res.json({ message: 'Reset token generated. Use it to set a new password.', resetToken, expiresIn: '30 minutes' });
+      return res.json({ message: 'Reset code generated. Use it below to set a new password.', resetToken, expiresIn: '30 minutes' });
     }
 
     if (route === 'auth/reset-password' && method === 'POST') {
@@ -229,7 +230,7 @@ module.exports = async (req, res) => {
       const { lat, lon } = req.body;
       if (!lat || !lon) return res.status(400).json({ error: 'Latitude and longitude required' });
       const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`, {
-        headers: { 'User-Agent': 'Foodieland-App/1.0' }
+        headers: { 'User-Agent': 'Edziban-App/1.0' }
       });
       const data = await response.json();
       return res.json({

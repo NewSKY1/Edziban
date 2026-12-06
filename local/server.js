@@ -172,16 +172,16 @@ app.post('/api/auth/reset-request', (req, res) => {
 
   const user = db.prepare('SELECT id, role FROM users WHERE email = ?').get(email);
   if (!user) return res.status(404).json({ error: 'No account found with this email' });
+  if (user.role === 'seller') return res.status(403).json({ error: 'Admin accounts cannot use password reset.' });
 
   const resetToken = crypto.randomBytes(32).toString('hex');
-  const expires = new Date(Date.now() + 30 * 60 * 1000).toISOString(); // 30 minutes
+  const expires = new Date(Date.now() + 30 * 60 * 1000).toISOString();
 
   db.prepare('UPDATE users SET reset_token = ?, reset_expires = ? WHERE id = ?')
     .run(resetToken, expires, user.id);
 
-  // In production you'd email this. Here we return it directly.
   res.json({
-    message: 'Reset token generated. Use it to set a new password.',
+    message: 'Reset code generated. Use it below to set a new password.',
     resetToken,
     expiresIn: '30 minutes'
   });
@@ -342,7 +342,7 @@ app.post('/api/location/reverse', async (req, res) => {
   if (!lat || !lon) return res.status(400).json({ error: 'Latitude and longitude required' });
   try {
     const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`, {
-      headers: { 'User-Agent': 'Foodieland-App/1.0' }
+      headers: { 'User-Agent': 'Edziban-App/1.0' }
     });
     const data = await response.json();
     res.json({
@@ -359,8 +359,9 @@ app.post('/api/location/reverse', async (req, res) => {
 // Serve pages
 app.get('/login', (req, res) => res.sendFile(path.join(ROOT, 'login.html')));
 app.get('/seller', (req, res) => res.sendFile(path.join(ROOT, 'seller.html')));
+app.get('/kitchen', (req, res) => res.sendFile(path.join(ROOT, 'kitchen.html')));
 app.get('/', (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
 
 app.listen(PORT, () => {
-  console.log(`Foodieland server running at http://localhost:${PORT}`);
+  console.log(`Edziban server running at http://localhost:${PORT}`);
 });

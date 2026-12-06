@@ -7,6 +7,7 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/login", "destination": "/login.html" },
-    { "source": "/seller", "destination": "/seller.html" }
+    { "source": "/seller", "destination": "/seller.html" },
+    { "source": "/kitchen", "destination": "/kitchen.html" }
   ]
 }
