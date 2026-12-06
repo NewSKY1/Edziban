@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foodieland – Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #e8f4f8; --white: #fff; --dark: #1a1a2e;
+      --primary: #ff6b35; --text: #3a3a3a; --muted: #888;
+      --font: 'Segoe UI', system-ui, sans-serif;
+    }
+    body { font-family: var(--font); background: var(--bg); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .auth-container {
+      background: var(--white); border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.1);
+      width: 100%; max-width: 440px; padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .auth-container::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--primary), #ff9f7e);
+    }
+    .auth-logo { text-align: center; margin-bottom: 2rem; }
+    .auth-logo img { height: 50px; margin-bottom: .5rem; }
+    .auth-logo h1 { font-size: 1.6rem; font-weight: 800; color: var(--dark); }
+    .auth-logo h1 span { color: var(--primary); }
+
+    .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-radius: 12px; overflow: hidden; border: 2px solid #eee; }
+    .tab-btn {
+      flex: 1; padding: .8rem; text-align: center; font-weight: 700; font-size: .9rem;
+      border: none; cursor: pointer; background: #f5f5f5; color: var(--muted); transition: all .2s;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .role-toggle { display: flex; gap: .5rem; margin-bottom: 1.5rem; justify-content: center; }
+    .role-btn {
+      padding: .5rem 1.2rem; border-radius: 30px; border: 2px solid #eee; background: var(--white);
+      font-weight: 600; font-size: .85rem; cursor: pointer; color: var(--muted); transition: all .2s;
+    }
+    .role-btn.active { border-color: var(--primary); color: var(--primary); background: #fff5f0; }
+    .role-btn i { margin-right: .3rem; }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label { display: block; font-weight: 600; font-size: .85rem; margin-bottom: .4rem; color: var(--dark); }
+    .form-group input {
+      width: 100%; padding: .75rem 1rem; border: 2px solid #eee; border-radius: 12px;
+      font-size: .9rem; transition: border-color .2s; outline: none; font-family: var(--font);
+    }
+    .form-group input:focus { border-color: var(--primary); }
+
+    .btn-submit {
+      width: 100%; padding: .85rem; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-weight: 700; font-size: 1rem;
+      cursor: pointer; transition: background .2s, transform .2s; margin-top: .5rem;
+    }
+    .btn-submit:hover { background: #e55a20; transform: translateY(-1px); }
+
+    .auth-footer { text-align: center; margin-top: 1.5rem; font-size: .85rem; color: var(--muted); }
+    .auth-footer a { color: var(--primary); font-weight: 600; text-decoration: none; cursor: pointer; }
+
+    .error-msg { background: #ffeaea; color: #d32f2f; padding: .6rem 1rem; border-radius: 10px; font-size: .85rem; margin-bottom: 1rem; display: none; }
+    .success-msg { background: #e8f5e9; color: #2e7d32; padding: .6rem 1rem; border-radius: 10px; font-size: .85rem; margin-bottom: 1rem; display: none; }
+
+    .back-link { text-align: center; margin-top: 1rem; }
+    .back-link a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+    .back-link a:hover { color: var(--primary); }
+    .back-link a i { margin-right: .3rem; }
+
+    .forgot-link { text-align: right; margin-top: -.5rem; margin-bottom: 1rem; }
+    .forgot-link a { color: var(--primary); font-size: .8rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+
+    .pw-rules { font-size: .75rem; color: var(--muted); margin-top: .3rem; }
+    .pw-rules span { display: block; margin-top: .15rem; }
+    .pw-rules span.valid { color: #2e7d32; }
+    .pw-rules span.valid::before { content: '✓ '; }
+    .pw-rules span:not(.valid)::before { content: '✗ '; color: #d32f2f; }
+
+    .pw-wrapper { position: relative; }
+    .pw-wrapper input { padding-right: 2.8rem; }
+    .pw-toggle {
+      position: absolute; right: .8rem; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; color: var(--muted);
+      font-size: 1.1rem; padding: 4px; transition: color .2s;
+    }
+    .pw-toggle:hover { color: var(--primary); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      .auth-container { padding: 1.8rem 1.2rem; border-radius: 18px; }
+      .auth-logo h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-container">
+  <div class="auth-logo">
+    <img src="611947e0f8fe340004e0d2bf.png" alt="Foodieland" />
+    <h1>Foodieland<span>.</span></h1>
+  </div>
+
+  <!-- Login / Register Tabs -->
+  <div class="tabs" id="main-tabs">
+    <button class="tab-btn active" data-tab="login">Login</button>
+    <button class="tab-btn" data-tab="register">Register</button>
+  </div>
+
+  <!-- Role Toggle (login only) -->
+  <div class="role-toggle" id="role-toggle">
+    <button class="role-btn active" data-role="customer"><i class="fas fa-user"></i> Customer</button>
+    <button class="role-btn" data-role="seller"><i class="fas fa-store"></i> Seller</button>
+  </div>
+
+  <div class="error-msg" id="error-msg"></div>
+  <div class="success-msg" id="success-msg"></div>
+
+  <!-- Login Form -->
+  <form id="login-form">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="Enter your email" required />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pw-wrapper">
+        <input type="password" id="login-password" placeholder="Enter your password" required />
+        <button type="button" class="pw-toggle" tabindex="-1"><i class="fas fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="forgot-link"><a id="forgot-link">Forgot password?</a></div>
+    <button type="submit" class="btn-submit">Login</button>
+  </form>
+
+  <!-- Register Form (customers only) -->
+  <form id="register-form" class="hidden">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="reg-name" placeholder="Enter your full name" required />
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="reg-email" placeholder="Enter your email" required />
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="reg-phone" placeholder="Enter your phone number" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <div class="pw-wrapper">
+        <input type="password" id="reg-password" placeholder="Create a strong password" required />
+        <button type="button" class="pw-toggle" tabindex="-1"><i class="fas fa-eye"></i></button>
+      </div>
+      <div class="pw-rules" id="pw-rules">
+        <span id="pw-len">At least 8 characters</span>
+        <span id="pw-letter">Contains a letter</span>
+        <span id="pw-num">Contains a number</span>
+        <span id="pw-sym">Contains a symbol (!@#$%^&*)</span>
+      </div>
+    </div>
+    <button type="submit" class="btn-submit">Create Account</button>
+  </form>
+
+  <!-- Forgot Password Form -->
+  <form id="forgot-form" class="hidden">
+    <p style="font-size:.9rem;color:var(--muted);margin-bottom:1.2rem;">Enter your email to receive a password reset code.</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="forgot-email" placeholder="Enter your account email" required />
+    </div>
+    <button type="submit" class="btn-submit">Get Reset Code</button>
+  </form>
+
+  <!-- Reset Password Form -->
+  <form id="reset-form" class="hidden">
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="reset-email" readonly />
+    </div>
+    <div class="form-group">
+      <label>Reset Code</label>
+      <input type="text" id="reset-token" placeholder="Paste the reset code" required />
+    </div>
+    <div class="form-group">
+      <label>New Password</label>
+      <div class="pw-wrapper">
+        <input type="password" id="reset-password" placeholder="Create a new strong password" required />
+        <button type="button" class="pw-toggle" tabindex="-1"><i class="fas fa-eye"></i></button>
+      </div>
+      <div class="pw-rules" id="pw-rules-reset">
+        <span id="pw-len-r">At least 8 characters</span>
+        <span id="pw-letter-r">Contains a letter</span>
+        <span id="pw-num-r">Contains a number</span>
+        <span id="pw-sym-r">Contains a symbol (!@#$%^&*)</span>
+      </div>
+    </div>
+    <button type="submit" class="btn-submit">Reset Password</button>
+  </form>
+
+  <div class="auth-footer" id="auth-footer">
+    Don't have an account? <a id="switch-link">Register here</a>
+  </div>
+
+  <div class="back-link">
+    <a href="/"><i class="fas fa-arrow-left"></i> Back to Foodieland</a>
+  </div>
+</div>
+
+<script>
+const API = window.location.origin + '/api';
+let currentTab = 'login';
+let currentRole = 'customer';
+
+const loginForm = document.getElementById('login-form');
+const registerForm = document.getElementById('register-form');
+const forgotForm = document.getElementById('forgot-form');
+const resetForm = document.getElementById('reset-form');
+const mainTabs = document.getElementById('main-tabs');
+const roleToggle = document.getElementById('role-toggle');
+const footer = document.getElementById('auth-footer');
+
+function showView(view) {
+  [loginForm, registerForm, forgotForm, resetForm].forEach(f => f.classList.add('hidden'));
+  currentTab = view;
+
+  if (view === 'login') {
+    loginForm.classList.remove('hidden');
+    mainTabs.classList.remove('hidden');
+    roleToggle.classList.remove('hidden');
+    footer.innerHTML = `Don't have an account? <a id="switch-link">Register here</a>`;
+    setTabActive('login');
+  } else if (view === 'register') {
+    registerForm.classList.remove('hidden');
+    mainTabs.classList.remove('hidden');
+    roleToggle.classList.add('hidden');
+    footer.innerHTML = `Already have an account? <a id="switch-link">Login here</a>`;
+    setTabActive('register');
+  } else if (view === 'forgot') {
+    forgotForm.classList.remove('hidden');
+    mainTabs.classList.add('hidden');
+    roleToggle.classList.add('hidden');
+    footer.innerHTML = `Remembered it? <a id="switch-link">Back to Login</a>`;
+  } else if (view === 'reset') {
+    resetForm.classList.remove('hidden');
+    mainTabs.classList.add('hidden');
+    roleToggle.classList.add('hidden');
+    footer.innerHTML = `<a id="switch-link">Back to Login</a>`;
+  }
+
+  document.getElementById('switch-link').addEventListener('click', () => {
+    hideMessages();
+    if (view === 'login') showView('register');
+    else showView('login');
+  });
+
+  hideMessages();
+}
+
+function setTabActive(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`)?.classList.add('active');
+}
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => showView(btn.dataset.tab));
+});
+
+// Role switching (only for login — sellers can't register)
+document.querySelectorAll('.role-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentRole = btn.dataset.role;
+  });
+});
+
+// Forgot password link
+document.getElementById('forgot-link').addEventListener('click', () => showView('forgot'));
+
+// Password visibility toggle
+document.querySelectorAll('.pw-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = btn.previousElementSibling;
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.remove('fa-eye');
+      icon.classList.add('fa-eye-slash');
+    } else {
+      input.type = 'password';
+      icon.classList.remove('fa-eye-slash');
+      icon.classList.add('fa-eye');
+    }
+  });
+});
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('success-msg').style.display = 'none';
+}
+function showSuccess(msg) {
+  const el = document.getElementById('success-msg');
+  el.textContent = msg; el.style.display = 'block';
+  document.getElementById('error-msg').style.display = 'none';
+}
+function hideMessages() {
+  document.getElementById('error-msg').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'none';
+}
+
+// Password strength checker
+function checkPwStrength(pw, prefix) {
+  const pre = prefix || '';
+  document.getElementById(`pw-len${pre}`).classList.toggle('valid', pw.length >= 8);
+  document.getElementById(`pw-letter${pre}`).classList.toggle('valid', /[a-zA-Z]/.test(pw));
+  document.getElementById(`pw-num${pre}`).classList.toggle('valid', /[0-9]/.test(pw));
+  document.getElementById(`pw-sym${pre}`).classList.toggle('valid', /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw));
+}
+
+document.getElementById('reg-password').addEventListener('input', (e) => checkPwStrength(e.target.value, ''));
+document.getElementById('reset-password').addEventListener('input', (e) => checkPwStrength(e.target.value, '-r'));
+
+// Login
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  const password = document.getElementById('login-password').value;
+  try {
+    const res = await fetch(`${API}/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok) return showError(data.error);
+    if (data.user.role !== currentRole) {
+      return showError(`This account is a ${data.user.role} account, not a ${currentRole} account.`);
+    }
+    localStorage.setItem('foodieland-token', data.token);
+    localStorage.setItem('foodieland-user', JSON.stringify(data.user));
+    showSuccess('Login successful! Redirecting...');
+    setTimeout(() => {
+      window.location.href = data.user.role === 'seller' ? '/seller' : '/';
+    }, 800);
+  } catch {
+    showError('Connection error. Is the server running?');
+  }
+});
+
+// Register (customers only)
+registerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('reg-name').value;
+  const email = document.getElementById('reg-email').value;
+  const phone = document.getElementById('reg-phone').value;
+  const password = document.getElementById('reg-password').value;
+  try {
+    const res = await fetch(`${API}/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, password })
+    });
+    const data = await res.json();
+    if (!res.ok) return showError(data.error);
+    localStorage.setItem('foodieland-token', data.token);
+    localStorage.setItem('foodieland-user', JSON.stringify(data.user));
+    showSuccess('Account created! Redirecting...');
+    setTimeout(() => { window.location.href = '/'; }, 800);
+  } catch {
+    showError('Connection error. Is the server running?');
+  }
+});
+
+// Forgot password — request reset token
+forgotForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('forgot-email').value;
+  try {
+    const res = await fetch(`${API}/auth/reset-request`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await res.json();
+    if (!res.ok) return showError(data.error);
+
+    // Show the reset code to the user and move to reset form
+    document.getElementById('reset-email').value = email;
+    document.getElementById('reset-token').value = data.resetToken;
+    showView('reset');
+    showSuccess('Reset code generated! Enter your new password below.');
+  } catch {
+    showError('Connection error.');
+  }
+});
+
+// Reset password
+resetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('reset-email').value;
+  const resetToken = document.getElementById('reset-token').value;
+  const newPassword = document.getElementById('reset-password').value;
+  try {
+    const res = await fetch(`${API}/auth/reset-password`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, resetToken, newPassword })
+    });
+    const data = await res.json();
+    if (!res.ok) return showError(data.error);
+    showSuccess(data.message);
+    setTimeout(() => showView('login'), 1500);
+  } catch {
+    showError('Connection error.');
+  }
+});
+
+// Password visibility toggle
+document.querySelectorAll('.pw-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = btn.previousElementSibling;
+    const icon = btn.querySelector('i');
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      input.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  });
+});
+
+// If already logged in, redirect
+const existing = localStorage.getItem('foodieland-user');
+if (existing) {
+  const user = JSON.parse(existing);
+  window.location.href = user.role === 'seller' ? '/seller' : '/';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "edziban",
+  "version": "1.0.0",
+  "description": "A Ghanaian food ordering experience for local favourites and global flavours.",
+  "author": "Shem Abaale <shemabaale1@gmail.com>",
+  "scripts": {
+    "start": "node local/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NewSKY1/Edziban.git"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/NewSKY1/Edziban/issues"
+  },
+  "homepage": "https://github.com/NewSKY1/Edziban#readme",
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.4.7",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^12.8.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1"
+  }
+}
