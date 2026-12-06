@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edziban – Authentic African &amp; World Cuisines</title>
+  <title>Edziban â€“ Authentic African &amp; World Cuisines</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,17 @@
   <!-- ANNOUNCEMENT BAR -->
   <div class="announce-bar" id="announce-bar">
     <div class="announce-inner">
-      <span>🎉 Free delivery on orders above GHS 100 today only!</span>
+      <span>ðŸŽ‰ Free delivery on orders above GHS 100 today only!</span>
       <span class="announce-sep">|</span>
       <span>Use code <strong>EDZIBAN20</strong> for 20% off your first order</span>
     </div>
-    <button class="announce-close" id="announce-close" aria-label="Close">×</button>
+    <button class="announce-close" id="announce-close" aria-label="Close">Ã—</button>
   </div>
 
   <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="logo" id="logo">
-      <span class="logo-pot">🍲</span>
+      <span class="logo-pot">ðŸ²</span>
       <span class="logo-text">Edziban</span>
     </div>
     <ul class="nav-links">
@@ -39,7 +39,7 @@
     <div class="nav-right">
       <div class="nav-search-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" id="search-input" placeholder="Search dishes…" autocomplete="off" />
+        <input type="text" id="search-input" placeholder="Search dishesâ€¦" autocomplete="off" />
       </div>
       <button class="btn-cart" id="btn-cart" aria-label="Orders">
         <i class="fas fa-shopping-bag"></i>
@@ -64,9 +64,9 @@
     <div class="hero-content">
       <span class="badge"><i class="fas fa-fire"></i> Chef's Special Today</span>
       <h1>Taste the Soul of<br/><span class="gradient-text">Africa &amp; Beyond</span></h1>
-      <p>From smoky Jollof Rice to delicate Sushi — Edziban brings the world's finest cuisines straight to your doorstep.</p>
+      <p>From smoky Jollof Rice to delicate Sushi â€” Edziban brings the world's finest cuisines straight to your doorstep.</p>
       <div class="hero-meta">
-        <div class="hero-meta-item"><i class="fas fa-clock"></i> 30–60 min</div>
+        <div class="hero-meta-item"><i class="fas fa-clock"></i> 30â€“60 min</div>
         <div class="hero-meta-item"><i class="fas fa-star"></i> 4.9 Rated</div>
         <div class="hero-meta-item"><i class="fas fa-utensils"></i> 50+ Dishes</div>
       </div>
@@ -82,7 +82,7 @@
     </div>
 
     <div class="hero-visual">
-      <div class="plate-ring"><span>EDZIBAN</span><span>FOOD ·</span></div>
+      <div class="plate-ring"><span>EDZIBAN</span><span>FOOD Â·</span></div>
       <div class="hero-img-wrap float-hero">
         <img src="https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Spicy Chicken Wings" class="hero-photo" />
         <div class="hero-img-label">Spicy Wings <span>GHS 45</span></div>
@@ -92,10 +92,10 @@
       <img src="https://images.pexels.com/photos/1414110/pexels-photo-1414110.jpeg?auto=compress&cs=tinysrgb&w=80" alt="Lemon" class="floating-ingredient fi3" />
       <img src="https://images.pexels.com/photos/1192060/pexels-photo-1192060.jpeg?auto=compress&cs=tinysrgb&w=80" alt="Herbs" class="floating-ingredient fi4" />
       <div class="hero-order-pill">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Jollof_Rice_with_Stew.jpg" alt="Jollof Rice" />
+        <img src="images/dishes/jollof.jpg" alt="Jollof Rice" />
         <div>
           <strong>Jollof Rice</strong>
-          <small>⭐ 4.9 · GHS 45</small>
+          <small>â­ 4.9 Â· GHS 45</small>
         </div>
         <button onclick="document.querySelector('#local').scrollIntoView({behavior:'smooth'})"><i class="fas fa-plus"></i></button>
       </div>
@@ -125,6 +125,170 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- FEATURED DISH SLIDER -->
+  <section class="fslider-section">
+    <div class="container">
+      <div class="section-header center reveal">
+        <div class="section-label"><i class="fas fa-fire"></i> Chef's Picks</div>
+        <h2>Tonight's <span class="gradient-text">Hot Plates</span></h2>
+        <p class="fslider-sub">Freshly prepared. Steaming hot. Delivered to your door.</p>
+      </div>
+    </div>
+    <div class="fslider-wrap">
+      <div class="fslider-track" id="fslider-track">
+
+        <!-- Slide 1 -->
+        <div class="fslide">
+          <div class="fslide-img-col">
+            <div class="fslide-img-wrap">
+              <img src="images/dishes/wings.jpg" alt="Spicy Chicken Wings" loading="lazy" />
+              <div class="steam-wrap" aria-hidden="true">
+                <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+                <div class="steam st4"></div><div class="steam st5"></div>
+              </div>
+              <div class="heat-shimmer"></div>
+              <div class="fslide-badge fire"><i class="fas fa-fire"></i> Spicy Hot</div>
+            </div>
+          </div>
+          <div class="fslide-info">
+            <span class="fslide-category-tag" style="color:#C9372F">BBQ &middot; Wings</span>
+            <h3 class="fslide-title">Spicy Chicken Wings</h3>
+            <p class="fslide-desc">Flame-grilled wings marinated in a secret spice blend â€” crispy outside, juicy inside, with a fiery kick that keeps you coming back for more.</p>
+            <div class="fslide-meta">
+              <span><i class="fas fa-star"></i> 4.9</span>
+              <span><i class="fas fa-clock"></i> 35 min</span>
+              <span><i class="fas fa-pepper-hot"></i> Hot Spice</span>
+            </div>
+            <div class="fslide-footer">
+              <span class="fslide-price">GHS 45</span>
+              <a href="#local" class="btn-primary"><i class="fas fa-bolt"></i> Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="fslide">
+          <div class="fslide-img-col">
+            <div class="fslide-img-wrap">
+              <img src="images/dishes/jollof.jpg" alt="Smoky Jollof Rice" loading="lazy" />
+              <div class="steam-wrap" aria-hidden="true">
+                <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+                <div class="steam st4"></div><div class="steam st5"></div>
+              </div>
+              <div class="heat-shimmer"></div>
+              <div class="fslide-badge gold"><i class="fas fa-award"></i> #1 Best Seller</div>
+            </div>
+          </div>
+          <div class="fslide-info">
+            <span class="fslide-category-tag" style="color:#FF6B35">West African</span>
+            <h3 class="fslide-title">Smoky Jollof Rice</h3>
+            <p class="fslide-desc">Party-style Jollof slow-cooked in a rich tomato base with whole spices â€” with that coveted smoky bottom-pot crust every true African food lover craves.</p>
+            <div class="fslide-meta">
+              <span><i class="fas fa-star"></i> 4.9</span>
+              <span><i class="fas fa-clock"></i> 45 min</span>
+              <span><i class="fas fa-pepper-hot"></i> Medium</span>
+            </div>
+            <div class="fslide-footer">
+              <span class="fslide-price">GHS 45</span>
+              <a href="#local" class="btn-primary"><i class="fas fa-bolt"></i> Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="fslide">
+          <div class="fslide-img-col">
+            <div class="fslide-img-wrap">
+              <img src="images/dishes/burger.jpg" alt="Classic Beef Burger" loading="lazy" />
+              <div class="steam-wrap" aria-hidden="true">
+                <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+                <div class="steam st4"></div><div class="steam st5"></div>
+              </div>
+              <div class="heat-shimmer"></div>
+              <div class="fslide-badge green"><i class="fas fa-thumbs-up"></i> Top Rated</div>
+            </div>
+          </div>
+          <div class="fslide-info">
+            <span class="fslide-category-tag" style="color:#E67E22">American</span>
+            <h3 class="fslide-title">Beef Burger &amp; Fries</h3>
+            <p class="fslide-desc">Double-patty smash burger with melted cheddar, pickles, house sauce, and crispy golden fries â€” comfort food done absolutely right.</p>
+            <div class="fslide-meta">
+              <span><i class="fas fa-star"></i> 4.8</span>
+              <span><i class="fas fa-clock"></i> 25 min</span>
+              <span><i class="fas fa-pepper-hot"></i> Mild</span>
+            </div>
+            <div class="fslide-footer">
+              <span class="fslide-price">GHS 45</span>
+              <a href="#foreign" class="btn-primary"><i class="fas fa-bolt"></i> Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="fslide">
+          <div class="fslide-img-col">
+            <div class="fslide-img-wrap">
+              <img src="images/dishes/ramen.jpg" alt="Tonkotsu Ramen" loading="lazy" />
+              <div class="steam-wrap" aria-hidden="true">
+                <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+                <div class="steam st4"></div><div class="steam st5"></div>
+              </div>
+              <div class="heat-shimmer"></div>
+              <div class="fslide-badge fire"><i class="fas fa-fire"></i> Steaming Hot</div>
+            </div>
+          </div>
+          <div class="fslide-info">
+            <span class="fslide-category-tag" style="color:#009688">Japanese</span>
+            <h3 class="fslide-title">Tonkotsu Ramen</h3>
+            <p class="fslide-desc">18-hour pork-bone broth, springy wheat noodles, chashu pork belly, a soft-boiled marinated egg, and nori â€” pure Japanese soul in a bowl.</p>
+            <div class="fslide-meta">
+              <span><i class="fas fa-star"></i> 4.9</span>
+              <span><i class="fas fa-clock"></i> 90 min</span>
+              <span><i class="fas fa-pepper-hot"></i> Mild</span>
+            </div>
+            <div class="fslide-footer">
+              <span class="fslide-price">GHS 60</span>
+              <a href="#foreign" class="btn-primary"><i class="fas fa-bolt"></i> Order Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="fslide">
+          <div class="fslide-img-col">
+            <div class="fslide-img-wrap">
+              <img src="images/dishes/biryani.jpg" alt="Chicken Biryani" loading="lazy" />
+              <div class="steam-wrap" aria-hidden="true">
+                <div class="steam st1"></div><div class="steam st2"></div><div class="steam st3"></div>
+                <div class="steam st4"></div><div class="steam st5"></div>
+              </div>
+              <div class="heat-shimmer"></div>
+              <div class="fslide-badge gold"><i class="fas fa-crown"></i> Chef's Choice</div>
+            </div>
+          </div>
+          <div class="fslide-info">
+            <span class="fslide-category-tag" style="color:#F44336">Indian</span>
+            <h3 class="fslide-title">Chicken Biryani</h3>
+            <p class="fslide-desc">Fragrant basmati rice layered with saffron, caramelised onions, and slow-cooked spiced chicken â€” a royal dish fit for any celebration.</p>
+            <div class="fslide-meta">
+              <span><i class="fas fa-star"></i> 4.9</span>
+              <span><i class="fas fa-clock"></i> 75 min</span>
+              <span><i class="fas fa-pepper-hot"></i> Medium</span>
+            </div>
+            <div class="fslide-footer">
+              <span class="fslide-price">GHS 70</span>
+              <a href="#foreign" class="btn-primary"><i class="fas fa-bolt"></i> Order Now</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <button class="fslider-btn fslider-prev" id="fslider-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="fslider-btn fslider-next" id="fslider-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="fslider-dots" id="fslider-dots"></div>
   </section>
 
   <!-- CATEGORIES -->
@@ -174,14 +338,14 @@
 
         <div class="dish-card reveal" data-price="45" data-category="West African">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Jollof_Rice_with_Stew.jpg" alt="Jollof Rice" class="card-photo" />
+            <img src="images/dishes/jollof.jpg" alt="Jollof Rice" class="card-photo" />
             <span class="card-price-badge">GHS 45</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#FF6B35">West African</span>
             <h3>Jollof Rice</h3>
-            <p>Smoky, spiced tomato rice slow-cooked to perfection — the king of African parties.</p>
+            <p>Smoky, spiced tomato rice slow-cooked to perfection â€” the king of African parties.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 45 min</span><span><i class="fas fa-star"></i> 4.9</span><span class="price">GHS 45</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -189,7 +353,7 @@
 
         <div class="dish-card reveal" data-price="55" data-category="Nigerian">
           <div class="card-img-wrap">
-            <img src="https://assets.epicurious.com/photos/5e2f6334b1633d0009d08cc4/1:1/w_2560%2Cc_limit/EgusiStew_HERO_011620_243.jpg" alt="Egusi Soup" class="card-photo" />
+            <img src="images/dishes/stew.jpg" alt="Egusi Soup" class="card-photo" />
             <span class="card-price-badge">GHS 55</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -204,7 +368,7 @@
 
         <div class="dish-card reveal" data-price="35" data-category="Nigerian,BBQ">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/SuyavarietiesTX.JPG" alt="Suya Skewers" class="card-photo" />
+            <img src="images/dishes/skewers.jpg" alt="Suya Skewers" class="card-photo" />
             <span class="card-price-badge">GHS 35</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -219,7 +383,7 @@
 
         <div class="dish-card reveal" data-price="40" data-category="Nigerian">
           <div class="card-img-wrap">
-            <img src="https://foodsturvs.ca/wp-content/uploads/2024/01/73_file.png" alt="Pepper Soup" class="card-photo" />
+            <img src="images/dishes/soup.jpg" alt="Pepper Soup" class="card-photo" />
             <span class="card-price-badge">GHS 40</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -234,14 +398,14 @@
 
         <div class="dish-card reveal" data-price="50" data-category="West African">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/Iyan_%26_Efo-Riro_%287370530836%29.jpg" alt="Pounded Yam" class="card-photo" />
+            <img src="images/dishes/yam.jpg" alt="Pounded Yam" class="card-photo" />
             <span class="card-price-badge">GHS 50</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#8B5E3C">West African</span>
             <h3>Pounded Yam &amp; Ofe Onugbu</h3>
-            <p>Silky smooth pounded yam paired with bitter leaf soup — a true comfort meal.</p>
+            <p>Silky smooth pounded yam paired with bitter leaf soup â€” a true comfort meal.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 50 min</span><span><i class="fas fa-star"></i> 4.8</span><span class="price">GHS 50</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -249,14 +413,14 @@
 
         <div class="dish-card reveal" data-price="25" data-category="Nigerian,Snacks">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Akara_na_Akamu_%28Fried_Bean_cakes_and_Pap%29.jpg" alt="Akara &amp; Ogi" class="card-photo" />
+            <img src="images/dishes/fritters.jpg" alt="Akara &amp; Ogi" class="card-photo" />
             <span class="card-price-badge">GHS 25</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#E67E22">Nigerian Breakfast</span>
             <h3>Akara &amp; Ogi</h3>
-            <p>Crispy bean fritters served alongside warm creamy pap — a beloved morning duo.</p>
+            <p>Crispy bean fritters served alongside warm creamy pap â€” a beloved morning duo.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 25 min</span><span><i class="fas fa-star"></i> 4.6</span><span class="price">GHS 25</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -264,7 +428,7 @@
 
         <div class="dish-card reveal" data-price="30" data-category="West African,Snacks">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/c/cd/Waakye_with_vegetables%2C_fish_and_egg_with_ripe_plantains.jpg" alt="Waakye" class="card-photo" />
+            <img src="images/dishes/rice-beans.jpg" alt="Waakye" class="card-photo" />
             <span class="card-price-badge">GHS 30</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -279,7 +443,7 @@
 
         <div class="dish-card reveal" data-price="60" data-category="West African,BBQ">
           <div class="card-img-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Banku_and_Grilled_Tilapia.jpg" alt="Banku &amp; Tilapia" class="card-photo" />
+            <img src="images/dishes/grilled-fish.jpg" alt="Banku &amp; Tilapia" class="card-photo" />
             <span class="card-price-badge">GHS 60</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -294,14 +458,14 @@
 
         <div class="dish-card reveal" data-price="15" data-category="West African,Snacks">
           <div class="card-img-wrap">
-            <img src="https://nkechiajaeroh.com/wp-content/uploads/2025/02/Kelewele-Aloco-spicy-fried-plantains-main-photo-2.jpg" alt="Kelewele" class="card-photo" />
+            <img src="images/dishes/plantain.jpg" alt="Kelewele" class="card-photo" />
             <span class="card-price-badge">GHS 15</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#E74C3C">Ghanaian Snack</span>
             <h3>Kelewele</h3>
-            <p>Spicy fried ripe plantain cubes seasoned with ginger, chili, and spices — a street food classic.</p>
+            <p>Spicy fried ripe plantain cubes seasoned with ginger, chili, and spices â€” a street food classic.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 15 min</span><span><i class="fas fa-star"></i> 4.7</span><span class="price">GHS 15</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -317,21 +481,21 @@
       <div class="offers-grid">
         <div class="offer-card offer-1 reveal">
           <div class="offer-content">
-            <span class="offer-badge">🔥 Limited Time</span>
+            <span class="offer-badge">ðŸ”¥ Limited Time</span>
             <h3>20% Off Local Dishes</h3>
             <p>Use code <strong>EDZIBAN20</strong> at checkout</p>
             <a href="#local" class="btn-primary sm">Order Now</a>
           </div>
-          <div class="offer-emoji">🍛</div>
+          <div class="offer-emoji">ðŸ›</div>
         </div>
         <div class="offer-card offer-2 reveal" style="--delay:120ms">
           <div class="offer-content">
-            <span class="offer-badge">🛵 Free Delivery</span>
+            <span class="offer-badge">ðŸ›µ Free Delivery</span>
             <h3>Orders Above GHS 100</h3>
-            <p>No delivery fee — today only!</p>
+            <p>No delivery fee â€” today only!</p>
             <a href="#foreign" class="btn-primary sm">Explore</a>
           </div>
-          <div class="offer-emoji">🏍️</div>
+          <div class="offer-emoji">ðŸï¸</div>
         </div>
       </div>
     </div>
@@ -509,7 +673,7 @@
           <div class="card-body">
             <span class="card-tag" style="--clr:#F39C12">Fresh Juice</span>
             <h3>Fresh Orange Juice</h3>
-            <p>Freshly squeezed orange juice, no sugar added — pure citrus goodness.</p>
+            <p>Freshly squeezed orange juice, no sugar added â€” pure citrus goodness.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 5 min</span><span><i class="fas fa-star"></i> 4.8</span><span class="price">GHS 15</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -517,14 +681,14 @@
 
         <div class="dish-card reveal" data-price="20" data-category="Smoothie">
           <div class="card-img-wrap">
-            <img src="https://www.cubesnjuliennes.com/wp-content/uploads/2021/04/Mango-Smoothie-Recipe.jpg" alt="Mango Smoothie" class="card-photo" />
+            <img src="images/dishes/smoothie.jpg" alt="Mango Smoothie" class="card-photo" />
             <span class="card-price-badge">GHS 20</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#E67E22">Smoothie</span>
             <h3>Mango Smoothie</h3>
-            <p>Creamy blended mango with yogurt and a drizzle of honey — tropical paradise in a glass.</p>
+            <p>Creamy blended mango with yogurt and a drizzle of honey â€” tropical paradise in a glass.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 5 min</span><span><i class="fas fa-star"></i> 4.9</span><span class="price">GHS 20</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -547,7 +711,7 @@
 
         <div class="dish-card reveal" data-price="10" data-category="Local Drink">
           <div class="card-img-wrap">
-            <img src="https://www.yummymedley.com/wp-content/uploads/2018/03/Zobo-Drink-0068.jpg" alt="Sobolo" class="card-photo" />
+            <img src="images/dishes/drinks.jpg" alt="Sobolo" class="card-photo" />
             <span class="card-price-badge">GHS 10</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -562,14 +726,14 @@
 
         <div class="dish-card reveal" data-price="30" data-category="Cocktail">
           <div class="card-img-wrap">
-            <img src="https://cdn.apartmenttherapy.info/image/upload/f_jpg,q_auto:eco,c_fill,g_auto,w_1500,ar_4:3/k%2FPhoto%2FRecipes%2F2024-07-pina-colada%2Fpina-colada-177" alt="Pina Colada" class="card-photo" />
+            <img src="images/dishes/cocktail.jpg" alt="Pina Colada" class="card-photo" />
             <span class="card-price-badge">GHS 30</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
           <div class="card-body">
             <span class="card-tag" style="--clr:#1ABC9C">Cocktail</span>
             <h3>Pina Colada</h3>
-            <p>Blended pineapple and coconut cream cocktail — the ultimate tropical refresher.</p>
+            <p>Blended pineapple and coconut cream cocktail â€” the ultimate tropical refresher.</p>
             <div class="card-footer"><span><i class="fas fa-clock"></i> 8 min</span><span><i class="fas fa-star"></i> 4.8</span><span class="price">GHS 30</span></div>
             <button class="btn-order">Order Now <i class="fas fa-arrow-right"></i></button>
           </div>
@@ -577,7 +741,7 @@
 
         <div class="dish-card reveal" data-price="22" data-category="Milkshake">
           <div class="card-img-wrap">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI53SmYxxqvkUDZO2C1hZBlFJtV5yzQczeaw&s" alt="Chocolate Milkshake" class="card-photo" />
+            <img src="images/dishes/milkshake.jpg" alt="Chocolate Milkshake" class="card-photo" />
             <span class="card-price-badge">GHS 22</span>
             <div class="card-fav"><i class="fas fa-heart"></i></div>
           </div>
@@ -603,7 +767,7 @@
       </div>
       <div class="testimonials-grid">
         <div class="testimonial-card reveal">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="stars">â­â­â­â­â­</div>
           <p>"The Jollof Rice was absolutely perfect! Smoky, flavorful, and delivered hot. Edziban is my go-to for authentic African food."</p>
           <div class="testimonial-author">
             <div class="t-avatar" style="--av:#FF5A1F">A</div>
@@ -611,7 +775,7 @@
           </div>
         </div>
         <div class="testimonial-card reveal" style="--delay:100ms">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="stars">â­â­â­â­â­</div>
           <p>"I ordered the Sushi Platter and was blown away! Never expected such quality from a local delivery service. Will definitely order again!"</p>
           <div class="testimonial-author">
             <div class="t-avatar" style="--av:#059669">K</div>
@@ -619,7 +783,7 @@
           </div>
         </div>
         <div class="testimonial-card reveal" style="--delay:200ms">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <div class="stars">â­â­â­â­â­</div>
           <p>"Fast delivery, fresh ingredients, and amazing taste. The Banku &amp; Tilapia is unmatched. Edziban is doing something special!"</p>
           <div class="testimonial-author">
             <div class="t-avatar" style="--av:#F59E0B">F</div>
@@ -644,7 +808,7 @@
         <div class="about-text">
           <div class="section-label">Our Story</div>
           <h2>About <span>Edziban</span></h2>
-          <p>"Edziban" — meaning <em>cooking pot</em> in Akan — represents our belief that great food starts with passion, patience, and the right ingredients.</p>
+          <p>"Edziban" â€” meaning <em>cooking pot</em> in Akan â€” represents our belief that great food starts with passion, patience, and the right ingredients.</p>
           <p>Welcome to <strong>Edziban</strong>, your ultimate destination for authentic African and world cuisines. From the smoky Jollof rice of West Africa to delicate sushi from Japan, we bring together the best of <strong>local and international flavors</strong> in one place.</p>
           <p>Our team of passionate food lovers carefully sources and prepares every dish, ensuring each meal is authentic, fresh, and bursting with flavor.</p>
           <div class="about-stats">
@@ -681,7 +845,7 @@
         <form class="nl-form" id="nl-form">
           <div class="nl-input-wrap">
             <i class="fas fa-envelope"></i>
-            <input type="email" placeholder="Enter your email address…" required />
+            <input type="email" placeholder="Enter your email addressâ€¦" required />
           </div>
           <button type="submit">Subscribe <i class="fas fa-arrow-right"></i></button>
         </form>
@@ -696,7 +860,7 @@
       <div class="footer-inner">
         <div class="footer-brand">
           <div class="footer-logo">
-            <span class="logo-pot">🍲</span>
+            <span class="logo-pot">ðŸ²</span>
             <span>Edziban</span>
           </div>
           <p>Where the cooking pot never runs empty. Authentic African &amp; world cuisines delivered to your door.</p>
@@ -734,8 +898,8 @@
           </a>
           <div class="footer-hours">
             <h5><i class="fas fa-clock"></i> Opening Hours</h5>
-            <p>Mon–Fri: 8:00am – 10:00pm</p>
-            <p>Sat–Sun: 9:00am – 11:00pm</p>
+            <p>Monâ€“Fri: 8:00am â€“ 10:00pm</p>
+            <p>Satâ€“Sun: 9:00am â€“ 11:00pm</p>
           </div>
         </div>
       </div>
@@ -789,7 +953,7 @@
           <div class="form-group">
             <label>GPS Location <small class="optional">(optional)</small></label>
             <div class="location-row">
-              <input type="text" id="cust-gps" placeholder="Detecting your location…" readonly />
+              <input type="text" id="cust-gps" placeholder="Detecting your locationâ€¦" readonly />
               <button type="button" class="btn-locate" id="btn-locate"><i class="fas fa-map-marker-alt"></i> Detect</button>
             </div>
           </div>
@@ -801,7 +965,7 @@
       <div class="modal-step hidden" id="step-payment">
         <h2><i class="fas fa-mobile-alt"></i> Mobile Money Payment</h2>
         <div class="payment-box">
-          <div class="pay-icon">💳</div>
+          <div class="pay-icon">ðŸ’³</div>
           <p>For payment details for <strong>GHS <span id="pay-amount">0</span></strong>, contact us:</p>
           <div class="pay-details">
             <div class="pay-row">
@@ -824,7 +988,7 @@
 
       <div class="modal-step hidden" id="step-confirm">
         <div class="confirm-icon"><i class="fas fa-check"></i></div>
-        <h2>Order Placed! 🎉</h2>
+        <h2>Order Placed! ðŸŽ‰</h2>
         <p>Thank you, <strong><span id="confirm-name"></span></strong>!</p>
         <p>Your order for <strong><span id="confirm-dish"></span></strong> has been received.</p>
         <div class="order-tracking">
@@ -879,5 +1043,52 @@
   </button>
 
   <script src="script.js"></script>
+  <script>
+  (function() {
+    const track = document.getElementById('fslider-track');
+    const dotsWrap = document.getElementById('fslider-dots');
+    if (!track) return;
+    const slides = track.querySelectorAll('.fslide');
+    const total = slides.length;
+    let cur = 0, timer;
+
+    // Build dots
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'fslider-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function goTo(n) {
+      cur = (n + total) % total;
+      track.style.transform = 'translateX(-' + cur * 100 + '%)';
+      dotsWrap.querySelectorAll('.fslider-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === cur));
+    }
+
+    document.getElementById('fslider-prev').addEventListener('click', () => { goTo(cur - 1); resetTimer(); });
+    document.getElementById('fslider-next').addEventListener('click', () => { goTo(cur + 1); resetTimer(); });
+
+    function resetTimer() { clearInterval(timer); timer = setInterval(() => goTo(cur + 1), 5000); }
+
+    // Pause on hover/touch
+    const wrap = document.querySelector('.fslider-wrap');
+    wrap.addEventListener('mouseenter', () => clearInterval(timer));
+    wrap.addEventListener('mouseleave', resetTimer);
+
+    // Touch swipe
+    let tx = 0;
+    wrap.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+    wrap.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 50) { goTo(dx < 0 ? cur + 1 : cur - 1); resetTimer(); }
+    }, { passive: true });
+
+    resetTimer();
+  })();
+  </script>
 </body>
 </html>
+

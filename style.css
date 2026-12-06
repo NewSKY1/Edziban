@@ -1015,3 +1015,155 @@ body {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ===== FEATURED DISH SLIDER ===== */
+.fslider-section {
+  padding: 5rem 0 3rem;
+  background: linear-gradient(180deg, var(--bg) 0%, #fff5f0 60%, var(--bg) 100%);
+  overflow: hidden;
+}
+.fslider-sub { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
+.fslider-wrap { position: relative; margin-top: 2.5rem; overflow: hidden; }
+.fslider-track {
+  display: flex;
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
+  will-change: transform;
+}
+.fslide {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 max(2rem, calc((100vw - 1200px) / 2));
+  box-sizing: border-box;
+  gap: 0;
+}
+.fslide-img-col { flex: 0 0 50%; max-width: 50%; padding-right: 3rem; }
+.fslide-img-wrap {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 32px 80px rgba(255,90,31,.22), 0 8px 24px rgba(0,0,0,.18);
+}
+.fslide-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 8s ease;
+  transform: scale(1.04);
+}
+
+/* Steam / smoke effect */
+.steam-wrap {
+  position: absolute;
+  bottom: 10%; left: 0; right: 0;
+  pointer-events: none; z-index: 2;
+}
+.steam {
+  position: absolute; bottom: 0;
+  width: 18px; height: 60px;
+  background: linear-gradient(to top, rgba(255,255,255,.55), rgba(255,255,255,0));
+  border-radius: 50% 50% 30% 30%;
+  filter: blur(6px);
+  animation: steamRise 3.5s ease-out infinite;
+  opacity: 0;
+}
+.steam.st1 { left: 20%; animation-delay: 0s;    width: 14px; height: 50px; }
+.steam.st2 { left: 35%; animation-delay: .6s;   width: 20px; height: 70px; }
+.steam.st3 { left: 50%; animation-delay: 1.2s;  width: 12px; height: 45px; }
+.steam.st4 { left: 65%; animation-delay: .3s;   width: 18px; height: 65px; }
+.steam.st5 { left: 78%; animation-delay: 1.8s;  width: 15px; height: 55px; }
+@keyframes steamRise {
+  0%   { opacity: 0;   transform: translateY(0)     scaleX(1)   rotate(-3deg); }
+  20%  { opacity: .55; }
+  60%  { opacity: .3;  transform: translateY(-55px)  scaleX(1.6) rotate(5deg); }
+  100% { opacity: 0;   transform: translateY(-110px) scaleX(.6)  rotate(-8deg); }
+}
+.heat-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(255,90,31,.13) 0%, rgba(255,180,50,.07) 30%, transparent 70%);
+  animation: heatPulse 2.4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes heatPulse { from { opacity: .6; } to { opacity: 1; } }
+
+.fslide-badge {
+  position: absolute; top: 1.1rem; left: 1.1rem;
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+  padding: .35rem .85rem; border-radius: 50px;
+  backdrop-filter: blur(10px); z-index: 3;
+}
+.fslide-badge.fire  { background: rgba(255,90,31,.85);  color: #fff; }
+.fslide-badge.gold  { background: rgba(245,158,11,.90); color: #fff; }
+.fslide-badge.green { background: rgba(5,150,105,.85);  color: #fff; }
+
+.fslide-info { flex: 1; padding: 1rem 0; }
+.fslide-title {
+  font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+  font-weight: 900; color: var(--text);
+  line-height: 1.1; margin-bottom: .7rem;
+}
+.fslide-desc {
+  font-size: .97rem; color: var(--muted); line-height: 1.65;
+  margin-bottom: 1.2rem; max-width: 480px;
+}
+.fslide-category-tag {
+  display: inline-block;
+  font-size: .75rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  margin-bottom: .6rem;
+}
+.fslide-meta {
+  display: flex; flex-wrap: wrap; gap: .7rem;
+  margin-bottom: 1.5rem;
+}
+.fslide-meta span {
+  display: flex; align-items: center; gap: .35rem;
+  font-size: .85rem; font-weight: 600; color: var(--text);
+  background: var(--bg); border: 1px solid var(--border);
+  padding: .3rem .75rem; border-radius: 50px;
+}
+.fslide-meta i { color: var(--primary); }
+.fslide-footer { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.fslide-price { font-size: 1.9rem; font-weight: 900; color: var(--primary); letter-spacing: -.02em; }
+
+.fslider-btn {
+  position: absolute; top: 42%; transform: translateY(-50%);
+  width: 48px; height: 48px; border-radius: 50%; border: none;
+  background: #fff; color: var(--text);
+  box-shadow: 0 4px 20px rgba(0,0,0,.14);
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s, box-shadow .2s; z-index: 10;
+}
+.fslider-btn:hover { background: var(--primary); color: #fff; box-shadow: 0 6px 24px rgba(255,90,31,.35); }
+.fslider-prev { left: 1rem; }
+.fslider-next { right: 1rem; }
+
+.fslider-dots { display: flex; justify-content: center; gap: .5rem; margin-top: 1.8rem; }
+.fslider-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(26,26,46,.18); border: none; cursor: pointer;
+  transition: all .3s; padding: 0;
+}
+.fslider-dot.active { width: 28px; border-radius: 4px; background: var(--primary); }
+
+/* Heat shimmer on regular dish cards */
+.card-img-wrap::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 42%;
+  background: linear-gradient(to top, rgba(255,90,31,.08) 0%, transparent 100%);
+  pointer-events: none;
+  animation: heatPulse 2.8s ease-in-out infinite alternate;
+}
+
+@media (max-width: 900px) {
+  .fslide { flex-direction: column; padding: 0 1.2rem 1.5rem; gap: 1.5rem; }
+  .fslide-img-col { flex: unset; max-width: 100%; width: 100%; padding-right: 0; }
+  .fslide-img-wrap { aspect-ratio: 16/9; border-radius: 20px; }
+  .fslider-btn { width: 38px; height: 38px; font-size: .85rem; }
+  .fslide-title { font-size: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .fslide-meta span { font-size: .78rem; padding: .25rem .6rem; }
+  .fslide-price { font-size: 1.5rem; }
+  .fslider-btn { display: none; }
+}
